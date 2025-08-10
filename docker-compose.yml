@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  backend:
+    image:sreenathreddy5358/todo-backend:v.0
+    build: ./backend
+    container_name: assignment_backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+    networks:
+      - appnet
+
+  frontend:
+    build: ./frontend
+    container_name: assignment_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URL=http://backend:5000
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/usr/src/app
+    networks:
+      - appnet
+
+networks:
+  appnet:
